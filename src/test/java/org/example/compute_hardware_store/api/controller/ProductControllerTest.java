@@ -9,7 +9,6 @@ import org.example.compute_hardware_store.exception.ProductNotFoundException;
 import org.example.compute_hardware_store.service.ProductService;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
@@ -31,7 +30,6 @@ class ProductControllerTest {
         return MockMvcBuilders
                 .standaloneSetup(new ProductController(productService))
                 .setControllerAdvice(new ApiExceptionHandler())
-                .setMessageConverters(new MappingJackson2HttpMessageConverter())
                 .build();
     }
 
